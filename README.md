@@ -6,7 +6,7 @@
 
 ספריית כתבי מרן הרב אברהם יצחק הכהן קוק זצ״ל – תוכנה חינמית למחשב ואתר, עם חיפוש מלא בכל הספרים.
 
-**[⬇ הורדה ל-Windows](../../releases/latest)** · **[🌐 גרסה מקוונת](https://AshiVered.github.io/kitvei-harayah/app/)** · **[אתר התוכנה](https://AshiVered.github.io/kitvei-harayah/)**
+**[⬇ הורדה ל-Windows](../../releases/latest)** · **[⬇ הורדה ל-Mac](../../releases/latest)** · **[🌐 גרסה מקוונת](https://AshiVered.github.io/kitvei-harayah/app/)** · **[אתר התוכנה](https://AshiVered.github.io/kitvei-harayah/)**
 
 ## מה יש בתוכנה
 
@@ -22,7 +22,8 @@
 
 ## התקנה
 
-מורידים את קובץ ה-zip מ-[Releases](../../releases), פותחים אותו ומפעילים את `KitveiHaRaayah.exe`. אין צורך בהתקנה.
+- **Windows:** מורידים את קובץ ה-zip מ-[Releases](../../releases), פותחים אותו ומפעילים את `KitveiHaRaayah.exe`. אין צורך בהתקנה.
+- **Mac (macOS 12 ומעלה):** מורידים את `KitveiHaRaayah-<גרסה>-macos.zip`, פותחים אותו וגוררים את „כתבי הראי״ה” לתיקיית היישומים. התוכנה אינה חתומה אצל Apple, ולכן בפתיחה הראשונה לוחצים עליה בקליק ימני ← „פתח” (או: הגדרות המערכת ← פרטיות ואבטחה ← „פתח בכל זאת”).
 
 ## מקורות ורישיונות
 
@@ -40,6 +41,12 @@
 ```powershell
 powershell -ExecutionPolicy Bypass -File build.ps1 windows
 powershell -ExecutionPolicy Bypass -File build.ps1 web -BaseHref /kitvei-harayah/app/
+```
+
+גרסת Mac נבנית ב-GitHub Actions ומצורפת לרליס (נדרש רליס קיים עם התג):
+
+```bash
+gh workflow run macos.yml -f tag=v0.2.1
 ```
 
 עדכון הטקסטים מהמקורות:

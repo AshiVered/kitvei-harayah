@@ -29,7 +29,7 @@ def main():
     ap.add_argument("--user", required=True)
     ap.add_argument("--repo", required=True)
     ap.add_argument("--out", default=os.path.join(ROOT, "build", "site"))
-    ap.add_argument("--direct-download", action="store_true", help="link the button straight to the release zip")
+    ap.add_argument("--direct-download", action="store_true", help="link the buttons straight to the release zips")
     ap.add_argument("--download-version", help="release to link to (default: version in pubspec.yaml)")
     a = ap.parse_args()
 
@@ -39,10 +39,12 @@ def main():
     repo_url = f"https://github.com/{a.user}/{a.repo}"
     asset = f"KitveiHaRaayah-{version}-windows-x64.zip"
     # The release page (always valid); pass --direct-download once the zip is attached to the release.
+    mac_asset = f"KitveiHaRaayah-{version}-macos.zip"
     if a.direct_download:
         download_url = f"{repo_url}/releases/download/v{version}/{asset}"
+        mac_download_url = f"{repo_url}/releases/download/v{version}/{mac_asset}"
     else:
-        download_url = f"{repo_url}/releases/tag/v{version}"
+        download_url = mac_download_url = f"{repo_url}/releases/tag/v{version}"
 
     cat = json.load(open(os.path.join(ROOT, "assets", "catalog.json"), encoding="utf-8"))
     # Balanced columns, like the app's home page: each card goes to the shortest column.
@@ -68,6 +70,7 @@ def main():
         "{{REPO_URL}}": repo_url,
         "{{RELEASES_URL}}": f"{repo_url}/releases",
         "{{DOWNLOAD_URL}}": download_url,
+        "{{MAC_DOWNLOAD_URL}}": mac_download_url,
     }.items():
         page = page.replace(k, v)
     assert "{{" not in page, "unfilled placeholder"

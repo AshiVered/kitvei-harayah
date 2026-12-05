@@ -1,0 +1,53 @@
+# Builds the macOS app on a GitHub-hosted Mac and attaches it to a release.
+#
+# Run it from the Actions tab ("Build macOS" → Run workflow), or:
+#   gh workflow run macos.yml -f tag=v0.2.1
+name: Build macOS
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to attach the zip to (e.g. v0.2.1)"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Build
+        run: |
+          flutter --version
+          flutter pub get
+          flutter build macos --release
+
+      - name: Package
+        id: pkg
+        run: |
+          version="${TAG#v}"
+          app=$(find build/macos/Build/Products/Release -maxdepth 1 -name "*.app" | head -n 1)
+          echo "App: $app"
+          lipo -info "$app/Contents/MacOS/"*
+          zip="KitveiHaRaayah-${version}-macos.zip"
+          # ditto keeps the bundle's symlinks and signature intact (plain zip does not).
+          ditto -c -k --sequesterRsrc --keepParent "$app" "$zip"
+          ls -la "$zip"
+          echo "zip=$zip" >> "$GITHUB_OUTPUT"
+        env:
+          TAG: ${{ inputs.tag }}
+
+      - name: Upload to the release
+        run: gh release upload "$TAG" "${{ steps.pkg.outputs.zip }}" --clobber
+        env:
+          TAG: ${{ inputs.tag }}
+          GH_TOKEN: ${{ github.token }}
